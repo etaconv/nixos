@@ -31,12 +31,22 @@
 
     deno
     typescript-language-server
+    tailwindcss-language-server
+    gopls
+
+    trufflehog
 
     llm-agents.claude-code
     llm-agents.pi
+    herdr-core
+    herdr-desktop
 
     pkgs-stable.sioyek
 
     xh
+  ];
+
+  fonts.packages = with pkgs; [
+    iosevka
   ];
 }

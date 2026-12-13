@@ -8,6 +8,8 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
+    whichspace.url = "github:etaconv/WhichSpace-NoAnim";
+    whichspace.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -16,6 +18,7 @@
       nix-darwin,
       llm-agents,
       nixpkgs-stable,
+      whichspace,
       ...
     }:
     let
@@ -31,6 +34,7 @@
         specialArgs = { inherit self pkgs-stable; };
         modules = [
           ./configuration.nix
+          { environment.systemPackages = [ whichspace.packages.${system}.default ]; }
           {
             nixpkgs = {
               hostPlatform = system;
