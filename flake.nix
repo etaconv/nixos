@@ -10,6 +10,8 @@
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
     whichspace.url = "github:etaconv/WhichSpace-NoAnim";
     whichspace.inputs.nixpkgs.follows = "nixpkgs";
+    shhhcreen.url = "github:etaconv/shhhscreen";
+    shhhcreen.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -19,6 +21,7 @@
       llm-agents,
       nixpkgs-stable,
       whichspace,
+      shhhcreen,
       ...
     }:
     let
@@ -34,7 +37,12 @@
         specialArgs = { inherit self pkgs-stable; };
         modules = [
           ./configuration.nix
-          { environment.systemPackages = [ whichspace.packages.${system}.default ]; }
+          {
+            environment.systemPackages = [
+              whichspace.packages.${system}.default
+              shhhcreen.packages.${system}.default
+            ];
+          }
           {
             nixpkgs = {
               hostPlatform = system;
